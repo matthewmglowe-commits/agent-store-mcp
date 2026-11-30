@@ -12,17 +12,17 @@ claude mcp add --transport http glowe https://api.glowewebsites.com/mcp --header
 ```
 
 ## Tools
-- `contractor_license_check`: Is this contractor licensed, active and insured? Live state records for Texas (TDLR electrical, A/C, sign, appliance contractors), Washington (L&I registration + liabilit
-- `usdot_carrier_check`: Trucking carrier check by USDOT number, live from FMCSA: active or not, for-hire, MC number, trucks (power units), drivers, city/state, the liability insurer on file, cov
-- `email_safety_check`: Can someone fake this company's email? Passive DNS check (3-9 s): SPF with the 10-lookup count, DKIM keys and size, DMARC policy, MTA-STS, BIMI, mail provider, a grade an
-- `store_check`: Is this online store real and active? Checks a store URL (Shopify, Etsy, WooCommerce, Squarespace, Wix, BigCommerce or any site): platform, live products, price range, ne
-- `site_check`: Is this website live and in good shape? HTTP status, valid HTTPS, redirect chain, mobile viewport, page title and description, platform/CMS (WordPress, Shopify, Wix, Squa
-- `business_lookup`: Look up a local business in Texas (968k places from Foursquare Open Source Places): best matches (up to 5) with address, city, state, ZIP, phone, categories, website (or 
-- `email_check`: Email deliverability check for an address or domain, from DNS only (under 1 s): can it receive mail, mail provider (Google Workspace, Microsoft 365, Zoho...), MX, SPF (al
-- `ai_visibility_check`: AI visibility check for any public web page: reads robots.txt and says whether GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Ext
-- `shopify_products`: Catalog and pricing snapshot of any Shopify store (1-3 s): products and collections count, price min / median / max and buckets, products on sale, in stock, top vendors, 
-- `domain_report`: Is this domain established and safe to trust? One call: registry age, registrar, expiry and status (RDAP), TLS certificate (issuer, days left, hostname match), DNS (A, NS
-- `web_presence`: How well does a local business show up online? From its website and DNS in one call (1-4 s): site live, HTTPS, mobile, speed, click-to-call, contact form, online booking 
+- `contractor_license_check`: Is this contractor licensed, active and insured? Live state records for Texas (TDLR electrical, A/C, sign, appliance contractors), Washington (L&I registration + liability insurer, agency, policy expiry, bond) and Oregon (CCB license + insurer, coverage, expiry, bond).
+- `usdot_carrier_check`: Trucking carrier check by USDOT number, live from FMCSA: active or not, for-hire, MC number, trucks (power units), drivers, city/state, the liability insurer on file, coverage, filing date and the next renewal (the filing's anniversary), cancellation notice if any.
+- `email_safety_check`: Can someone fake this company's email? Passive DNS check (3-9 s): SPF with the 10-lookup count, DKIM keys and size, DMARC policy, MTA-STS, BIMI, mail provider, a grade and fixes, plus which look-alike domains (typos, swapped or look-alike letters, other endings) are REGISTERED and can take email: the wire-fraud and invoice-scam setup.
+- `store_check`: Is this online store real and active? Checks a store URL (Shopify, Etsy, WooCommerce, Squarespace, Wix, BigCommerce or any site): platform, live products, price range, newest product date, contact and policy pages, and a verdict (active / looks inactive / not a store / unreachable).
+- `site_check`: Is this website live and in good shape? HTTP status, valid HTTPS, redirect chain, mobile viewport, page title and description, platform/CMS (WordPress, Shopify, Wix, Squarespace, Webflow, GoDaddy...), load time, and a short verdict.
+- `business_lookup`: Look up a local business in Texas (968k places from Foursquare Open Source Places): best matches (up to 5) with address, city, state, ZIP, phone, categories, website (or none), lat/lon and a chain flag.
+- `email_check`: Email deliverability check for an address or domain, from DNS only (under 1 s): can it receive mail, mail provider (Google Workspace, Microsoft 365, Zoho...), MX, SPF (all-qualifier, lookups), DMARC policy, DKIM on 28 common selectors, MTA-STS, BIMI, disposable / free / role-address flags, an A-F grade and the fixes.
+- `ai_visibility_check`: AI visibility check for any public web page: reads robots.txt and says whether GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Googlebot, Applebot-Extended, CCBot and more may fetch it.
+- `shopify_products`: Catalog and pricing snapshot of any Shopify store (1-3 s): products and collections count, price min / median / max and buckets, products on sale, in stock, top vendors, product types and tags, and the 10 newest products with price and link.
+- `domain_report`: Is this domain established and safe to trust? One call: registry age, registrar, expiry and status (RDAP), TLS certificate (issuer, days left, hostname match), DNS (A, NS, MX, CAA), DNS and mail host, and risk flags (newly registered, expiring, on hold, no HTTPS).
+- `web_presence`: How well does a local business show up online? From its website and DNS in one call (1-4 s): site live, HTTPS, mobile, speed, click-to-call, contact form, online booking / ordering, analytics, ad pixels, chat, reviews, social and Google / Yelp profiles linked, LocalBusiness schema, email authentication, a 0-100 score and the gaps worth fixing.
 
 ## Example prompts
 1. Is Eco Star C G Construction LLC in Washington licensed and insured? When does its liability policy expire?
